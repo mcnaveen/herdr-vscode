@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "place": "none",
+  "title": "VS Code",
+  "overlay": { "kind": "dialog", "width": 460, "height": 112 },
+  "palette": [
+    {
+      "title": "Open VS Code here",
+      "command": "mod.open",
+      "args": { "name": "vscode" },
+      "words": "vscode code editor tode terminal-code"
+    }
+  ]
+}
