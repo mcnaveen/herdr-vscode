@@ -2,6 +2,8 @@
 
 A mod for the Herdr desktop app. It opens VS Code in a Herdr tab. It runs [terminal-code](https://github.com/zenbu-labs/terminal-code) (`tode`).
 
+![VS Code in a Herdr tab](screenshot.png)
+
 ## Install
 
 ```sh
@@ -25,7 +27,14 @@ To add a key, put this in `~/.config/herdr-app/keys.json`:
 
 `tode` also reads the pane size in pixels. Herdr reports logical pixels. `tode` divides them by the Retina scale, so the UI looks 2x too big. The mod sets `PIXEL_DISPLAY_SCALE=1` to fix this.
 
-## Limits
+## Known limitations
 
 - It works on this computer only. A space on another machine shows an error.
-- `tode` is not installed by the mod.
+- The mod does not install `tode`. Install it first.
+- Tested on macOS (Apple silicon) only. The `PIXEL_DISPLAY_SCALE=1` fix is for Retina screens. Other screens are not tested.
+- VS Code is a picture drawn with Kitty graphics, not a real web view. Herdr mods cannot use a web view.
+- `cmd+-` and `cmd+=` zoom the Herdr UI, not VS Code. Herdr takes these keys first.
+- Some keys can clash with Herdr keys. Run `tode --shortcut-setup` to fix this.
+- The mod relies on two env vars of `tode` (`PIXEL_SKIP_GRAPHICS_CHECK`, `PIXEL_DISPLAY_SCALE`). A `tode` update can change them. Tested with `tode` v0.4.7.
+- Each run opens a new tab. The mod does not reuse an open VS Code tab.
+- The mod opens the folder of the focused terminal. If no terminal has focus, it uses the folder of the space.
